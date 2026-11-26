@@ -1,0 +1,30 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props {
+	titulo: string;
+	description?: string;
+}
+const { titulo, description = 'Café	 de especialidad tostado en el norte '} = Astro.props;
+---
+
+<!doctype html> 
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <meta name="description" content={description} />
+        <title>{titulo} | Tueste Norte</title>
+        
+    </head>
+        <body>
+            <Header />
+            <main>
+                <slot />
+
+            </main>
+     
+        <Footer />
+    </body>
+</html>
