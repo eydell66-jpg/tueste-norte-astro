@@ -1,0 +1,35 @@
+---
+// src/components/CafecardAstroComponent.astro
+interface Props {
+    nombre: string;
+    origen: string;
+    notas: string;
+    tueste: 'claro' | 'medio' | 'medio-oscuro' | 'oscuro';
+    precio: number;
+}
+const { nombre, origen, notas, tueste, precio } = Astro.props;
+---
+
+<article class="flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+
+    <h3 class="text-xl font-bold text-amber-800">{nombre}</h3>
+    <p class="text-sm text-gray-600">
+        <span class="font-semibold text-gray-800">Origen: </span> {origen}
+    </p>
+    <div>
+        <p class="mb-2 font-semibold text-gray-800">
+            Notas de cata:
+        </p>
+        <p class="text-sm text-gray-600">
+            {notas}
+        </p>
+
+    </div>
+    
+    <p class="text-sm text-gray-600">
+        <span class="font-semibold text-gray-800">Tueste: </span> {tueste}
+    </p>
+    <p class="mt-auto text-lg font-bold text-amber-800">
+        {precio.toFixed(2)} € /250g
+    </p>
+</article>

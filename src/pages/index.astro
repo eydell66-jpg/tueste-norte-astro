@@ -1,14 +1,15 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Baselayout from '../layouts/baselayout.astro';
 
 ---
-<Header />
+
 <header>
 
-	<main>
-		<h1>  Bienvenidos a Tueste Norte</h1>
-	</main>
+	<Baselayout titulo="inicio">
+		<h1 class="text-4xl font-bold text-amber-800">Bienvenidos a Tueste Norte</h1>
+	</Baselayout>
 </header>
 
-<Footer />
+
