@@ -1,0 +1,46 @@
+
+---
+import { getCollection, render } from 'astro:content';
+import Baselayout from '../../layouts/baselayout.astro';
+
+// Generamos una ruta por cada artículo publicado.
+export async function getStaticPaths() {
+    const posts = await getCollection('blog', ({ data }) => !data.draft);
+
+    return posts.map((post) => ({
+        params: { slug: post.id },
+        props: { post },
+    }));
+}
+
+const { post } = Astro.props;
+
+// Convertimos el Markdown en contenido que Astro puede mostrar.
+const { Content } = await render(post);
+---
+
+<Baselayout titulo={post.data.title}>
+    <article class="mx-auto max-w-4xl px-6 py-16">
+
+        <h1 class="text-4xl font-bold text-amber-900">
+            {post.data.title}
+        </h1>
+
+        <p class="mt-4 text-sm text-gray-500">
+            Por {post.data.author} ·
+            {post.data.pubDate.toLocaleDateString('es-ES', { dateStyle: 'long' })}
+        </p>
+
+        <div class="prose mt-10 max-w-none">
+            <Content />
+        </div>
+
+        <a
+            href="/blog/"
+            class="mt-10 inline-block font-semibold text-amber-800 hover:text-amber-600"
+        >
+            ← Volver al blog
+        </a>
+
+    </article>
+</Baselayout>

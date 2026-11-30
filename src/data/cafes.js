@@ -1,4 +1,8 @@
+
+/** @typedef {'claro' | 'medio' | 'medio-oscuro' | 'oscuro'} NivelTueste */
+/** @type {{ nombre: string, origen: string, notas: string, tueste: NivelTueste, precio: number }[]} */    
 export const cafes = [
+
     {
         nombre: 'Brasil Cerrado',
         origen: 'Brasil',

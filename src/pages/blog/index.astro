@@ -1,0 +1,56 @@
+---
+import Baselayout from "../../layouts/baselayout.astro";
+import { getCollection } from 'astro:content';
+
+const articulos = await getCollection('blog', ({ data }) => !data.draft);
+---
+
+<Baselayout titulo="Blog | Tueste Norte">
+    <section class='mx-auto max-w-7xl px-6 py-16'>
+        <header class="mb-12 text-center">
+            <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-amber-700">
+                El mundo del café
+
+            </p>
+            <h1 class="text-4xl font-bold text-amber-900">
+                Nuestro blog
+            </h1>
+            <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-600">
+                Descubre el origen del café, aprende sobre métodos de perparación
+                y explora todo lo que hace especial a cada taza.
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+            {articulos.map((articulo) => (
+            <article class="rounded-2xl bg-white p-6 shadow-md">
+                <p class="mb-3 text-sm font-semibold text-amber-900">
+                    {articulo.data.pubDate.toLocaleDateString('es-ES')}
+                </p>
+                <h2 class="text-xl font-bold text-amber-900">
+                   {articulo.data.title}
+                    
+                </h2>
+                <p class="mt-4 leading-relaxed text-gray-600">
+                   {articulo.data.description}
+                </p>
+                <a
+                        href={`/blog/${articulo.id}/`}
+                        class="mt-6 inline-block font-semibold text-amber-800 transition hover:text-amber-600"
+                    >
+                        Leer artículo →
+                 </a>
+
+            </article>
+            ))}
+
+        </div>
+
+
+    </section>
+
+
+
+
+</Baselayout>

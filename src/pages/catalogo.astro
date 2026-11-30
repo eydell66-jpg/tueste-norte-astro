@@ -3,3 +3,25 @@ import Baselayout from '../layouts/baselayout.astro';
 import Cafecard from '../components/Cafecard.astro';
 import { cafes } from '../data/cafes.js';
 ---
+<Baselayout titulo="catalogo">
+    <section class="mx-auto max-w-7xl px-6 py-12">
+        <h1 class="mb-8 text-3xl font-bod text-amber-900">
+            Nuestro Café
+        </h1>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {cafes.map((cafe) => (
+                <Cafecard
+                    nombre={cafe.nombre}
+                    origen={cafe.origen}
+                    notas={cafe.notas}
+                    tueste={cafe.tueste}
+                    precio={cafe.precio}
+                />
+            ))}
+
+        </div>
+
+    </section>
+
+</Baselayout>
