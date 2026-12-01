@@ -1,0 +1,81 @@
+---
+import Baselayout from '../layouts/baselayout.astro';
+---
+
+<Baselayout titulo="Contacto | Tueste Norte">
+    <section class="mx-auto max-w-4xl px-6 py-16">
+        <h1 class="text-4xl font-bold text-amber-900">
+            Contacta con nosotros
+        </h1>
+
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">
+            ¿Tienes alguna pregunta sobre nuestros cafés o nuestras catas?
+            Escríbenos y estaremos encantados de ayudarte.
+        </p>
+
+        <form class="mt-10 space-y-6">
+    <div class="flex flex-col gap-2">
+        <label for="nombre" class="font-medium text-gray-800">
+            Nombre
+        </label>
+        <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            required
+            placeholder="Escribe tu nombre"
+            class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-amber-800 focus:ring-2 focus:ring-amber-100"
+        />
+    </div>
+
+    <div class="flex flex-col gap-2">
+        <label for="email" class="font-medium text-gray-800">
+            Correo electrónico
+        </label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            placeholder="tu@email.com"
+            class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-amber-800 focus:ring-2 focus:ring-amber-100"
+        />
+    </div>
+
+    <div class="flex flex-col gap-2">
+        <label for="asunto" class="font-medium text-gray-800">
+            Asunto
+        </label>
+        <input
+            type="text"
+            id="asunto"
+            name="asunto"
+            required
+            placeholder="¿Sobre qué quieres consultarnos?"
+            class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-amber-800 focus:ring-2 focus:ring-amber-100"
+        />
+    </div>
+
+    <div class="flex flex-col gap-2">
+        <label for="mensaje" class="font-medium text-gray-800">
+            Mensaje
+        </label>
+        <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="5"
+            required
+            placeholder="Escribe tu mensaje..."
+            class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-amber-800 focus:ring-2 focus:ring-amber-100"
+        ></textarea>
+    </div>
+
+    <button
+        type="submit"
+        class="rounded-lg bg-amber-900 px-8 py-3 font-semibold text-white transition hover:bg-amber-800"
+    >
+        Enviar mensaje
+    </button>
+</form>
+    </section>
+</Baselayout>
