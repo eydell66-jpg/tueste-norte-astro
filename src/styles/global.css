@@ -1,1 +1,12 @@
 @import "tailwindcss";
+.menu-enlace {
+    color: #F8F5F0;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.menu-enlace:hover {
+    color: #D5A875;
+}

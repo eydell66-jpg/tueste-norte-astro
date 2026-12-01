@@ -5,7 +5,9 @@ import { getCollection, render } from 'astro:content';
 const avisos = (await getCollection('avisos'))
     .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
 ---
-
+{/*Prueba de validación: eliminamos el "titulo"*/}
+{/*Astro durante la prueba mostro un error InvalidContentEntryDataError en la carga*/}
+{/*de la colección, en el proceso de getEntryData y mapeo de entradas.*/} 
 <Baselayout titulo="Avisos | Tueste Norte">
     <section class="mx-auto max-w-7xl px-6 py-16">
         <h1 class="text-4xl font-bold text-amber-900">
