@@ -1,0 +1,17 @@
+---
+ interface Props {
+    texto: string;
+    tono: 'tueste' | 'origen' | 'nuevo';
+
+}
+const {  texto, tono } = Astro.props;
+
+const colores = {
+    tueste: 'bg-amber-900 text-white',
+    origen: 'bg-green-100 text-green-800',
+    nuevo: 'bg-orange-100 text-orange-800',
+};
+---
+<span class={`inline-block rounded-full px-3 py-1 text-sm font-medium ${colores[tono]}`}>
+    {texto}
+</span>

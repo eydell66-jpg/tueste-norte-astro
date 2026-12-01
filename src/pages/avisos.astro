@@ -1,0 +1,46 @@
+---
+import Baselayout from '../layouts/baselayout.astro';
+import { getCollection, render } from 'astro:content';
+
+const avisos = (await getCollection('avisos'))
+    .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime());
+---
+
+<Baselayout titulo="Avisos | Tueste Norte">
+    <section class="mx-auto max-w-7xl px-6 py-16">
+        <h1 class="text-4xl font-bold text-amber-900">
+            Avisos y novedades
+        </h1>
+
+        <div class="mt-8 space-y-6">
+           
+    
+            {avisos.map(async (aviso) => {
+    const { Content } = await render(aviso);
+
+    return (
+        <article class:list={[
+            'rounded-xl border p-6',
+            aviso.data.importante
+                ? 'border-amber-700 bg-amber-50'
+                : 'border-gray-200 bg-white'
+        ]}>
+            <h2 class="text-2xl font-semibold text-amber-900">
+                {aviso.data.titulo}
+            </h2>
+
+            <p class="mt-2 text-sm text-gray-500">
+                {aviso.data.fecha.toLocaleDateString('es-ES', {
+                    dateStyle: 'long'
+                })}
+            </p>
+
+            <div class="mt-4 leading-relaxed text-gray-700">
+                <Content />
+            </div>
+        </article>
+    );
+})}
+        </div>
+    </section>
+</Baselayout>
