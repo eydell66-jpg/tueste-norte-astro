@@ -3,6 +3,7 @@
 import { getCollection, render } from 'astro:content';
 import Baselayout from '../../layouts/baselayout.astro';
 
+
 // Generamos una ruta por cada artículo publicado.
 export async function getStaticPaths() {
     const posts = await getCollection('blog', ({ data }) => !data.draft);
