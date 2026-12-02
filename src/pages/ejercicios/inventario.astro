@@ -1,0 +1,42 @@
+---
+const API_URL = import.meta.env.WP_API_URL;
+interface CafeWP {
+    title: {
+        rendered: string;
+    };
+}
+
+//Pedimos a wordpress un maximo de 3 cafés.
+const respuesta = await fetch(`${API_URL}/cafe?per_page=3`);
+
+if (!respuesta.ok) {
+    throw new Error('No se pudieron cargar los cafés');
+}
+//Leemos los datos de las cabeceras de paginación
+const totalCafes = respuesta.headers.get('X-WP-Total');
+const totalPaginas = respuesta.headers.get('X-WP-TotalPages');
+
+//Convertimos la respuesta Json en la lista de cafés
+const cafes: CafeWP[] = await respuesta.json();
+---
+<html lang="es">
+    <head>
+        <meta charset="UTF-8"/>
+        <title>Inventario | Tueste Norte</title>
+
+    </head>
+    <body>
+        <h1>Inventario de cafés</h1>
+        
+        <p>
+            Hay {totalCafes} cafés repartidos en {totalPaginas} Páginas.
+         </p>
+
+         <h2>Primeros Cafés</h2>
+         <ul>
+            {cafes.map((cafe) => (
+                <li>{cafe.title.rendered}</li>
+            ))}
+         </ul>
+    </body>
+</html>
