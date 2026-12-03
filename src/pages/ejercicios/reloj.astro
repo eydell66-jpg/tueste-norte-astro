@@ -1,0 +1,25 @@
+---
+export const prerender = true;
+const horaActual = new Date().toLocaleTimeString('es-ES');
+---
+
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Reloj | Tueste Norte</title>
+
+    </head>
+    <body>
+        <h1>Ejercicio 3:SSR y SSG</h1>
+        <p>La hora actual es: {horaActual}</p>
+    </body>
+</html>
+<!--
+Conclusiones:
+1. En SSR, Astro genera la página cuando recibe una petición.
+2. Por eso, la hora se actualiza al recargar el navegador.
+3. En SSG, Astro genera la página durante el proceso de build.
+4. La hora queda guardada en el HTML generado y no cambia al recargar.
+5. SSR permite mostrar datos actualizados en cada petición.
+6. SSG ofrece páginas estáticas que no necesitan generarse de nuevo en cada visita.
+-->
